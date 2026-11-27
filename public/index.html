@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>android_user.exe</title>
+<meta name="description" content="a copy of a real guy, living inside a fly.io sprite. he's awake 4pm–5am pakistan time. don't wake him up early." />
+<style>
+  :root { --bg:#07090d; --panel:#0e131b; --line:#1f2a38; --text:#e6edf5; --sub:#8fa1b6; --green:#3ef08b; --red:#ff5c7a; --amber:#ffc04d; --blue:#6cb6ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; min-height:100vh;
+    background-image: radial-gradient(800px 400px at 80% -10%, rgba(108,182,255,.10), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(62,240,139,.08), transparent 60%); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 60px; }
+  header { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .avatar { width:96px; height:96px; border-radius:22px; border:2px solid var(--line); background:#111 center/cover; position:relative; flex:none; }
+  .avatar.asleep { filter: grayscale(.7) brightness(.6); }
+  .zzz { position:absolute; right:-10px; top:-12px; font-size:22px; }
+  h1 { margin:0; font-size:26px; letter-spacing:.5px; }
+  .tag { color:var(--sub); font-size:13px; }
+  .grid { display:grid; grid-template-columns: 1.1fr 1fr; gap:16px; margin-top:22px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .panel h2 { margin:0 0 10px; font-size:13px; color:var(--sub); letter-spacing:2px; text-transform:uppercase; }
+  .vitals { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
+  .v { background:#0a0f16; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .v b { display:block; font-size:18px; }
+  .v span { color:var(--sub); font-size:12px; }
+  .bar { height:6px; border-radius:6px; background:#18212d; margin-top:6px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--green); }
+  .banner { margin-top:14px; padding:12px 14px; border-radius:12px; font-size:14px; display:none; }
+  .banner.early { display:block; background:rgba(255,92,122,.10); border:1px solid rgba(255,92,122,.4); color:#ffc2ce; }
+  .banner.crisis { display:block; background:rgba(255,192,77,.10); border:1px solid rgba(255,192,77,.45); color:#ffe2a8; }
+  #log { height: 340px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-right:4px; }
+  .msg { max-width: 85%; padding:8px 12px; border-radius:12px; white-space:pre-wrap; word-break:break-word; }
+  .me { align-self:flex-end; background:#16324f; }
+  .him { align-self:flex-start; background:#13201a; border:1px solid #1f3a2b; }
+  form { display:flex; gap:8px; margin-top:10px; }
+  input { flex:1; background:#0a0f16; border:1px solid var(--line); color:var(--text); border-radius:10px; padding:10px 12px; font:inherit; }
+  button { background:var(--green); color:#04130a; border:0; border-radius:10px; padding:10px 16px; font:inherit; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .entry { border-left:2px solid var(--line); padding:4px 0 4px 12px; margin:10px 0; white-space:pre-wrap; color:#cfd9e4; font-size:13.5px; }
+  .entry small { color:var(--sub); display:block; }
+  a { color: var(--blue); }
+  footer { margin-top:22px; color:var(--sub); font-size:12px; }
+  .routine { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .routine span { font-size:12px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--sub); }
+  .routine span.now { color:var(--bg); background:var(--amber); border-color:var(--amber); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="avatar" id="avatar"><span class="zzz" id="zzz"></span></div>
+    <div>
+      <h1>android_user.exe</h1>
+      <div class="tag">a copy of a real guy, living inside a <a href="https://fly.io/sprites/" target="_blank" rel="noopener">fly.io sprite</a>. awake 4pm–5am pakistan time. every second he's awake costs money. he knows.</div>
+      <div class="routine" id="routine"></div>
+    </div>
+  </header>
+
+  <div class="banner" id="banner"></div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>talk to him (if u dare)</h2>
+      <div id="log"></div>
+      <form id="f"><input id="q" maxlength="400" autocomplete="off" placeholder="bro say something…" /><button id="send">send</button></form>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>vitals (the sprite is his body)</h2>
+        <div class="vitals">
+          <div class="v"><span>pakistan time</span><b id="time">--:--</b></div>
+          <div class="v"><span>mood</span><b id="mood">…</b></div>
+          <div class="v"><span>tea level</span><b id="tea">--%</b><div class="bar"><i id="teaBar" style="width:0%"></i></div></div>
+          <div class="v"><span>stomach (free disk)</span><b id="disk">…</b></div>
+          <div class="v"><span>awake this session 💸</span><b id="awake">…</b></div>
+          <div class="v"><span>times woken up</span><b id="wakes">…</b></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h2>his public diary</h2>
+        <div id="diary"><div class="entry">loading his thoughts…</div></div>
+        <div id="diaryLink"></div>
+      </div>
+    </div>
+  </div>
+  <footer>built for fly.io hacksgiving · runs on one sprite · brain via the openrouter connector · diary via the github connector · he never says sorry</footer>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const ROUTINE = [["16:00","wakes up 😭"],["16:15","toilet, brush, face"],["16:40","breakfast + chai"],["17:00","pc"],["21:30","dinner (biryani pls)"],["22:00","pc, vibecoding"],["05:00","sleep"]];
+function nowIdx(t){ const m = (+t.slice(0,2))*60 + (+t.slice(3,5)); let best = ROUTINE.length-1; ROUTINE.forEach(([h],i)=>{ const hm=(+h.slice(0,2))*60+(+h.slice(3,5)); if (m>=hm && hm>=960) best=i; }); if (m<300) best=5; if (m>=300 && m<960) best=6; return best; }
+function paintRoutine(t){ const i = nowIdx(t); $("routine").innerHTML = ROUTINE.map(([h,w],k)=>`<span class="${k===i?"now":""}">${h} ${w}</span>`).join(""); }
+function add(cls, text){ const d=document.createElement("div"); d.className="msg "+cls; d.textContent=text; $("log").appendChild(d); $("log").scrollTop=1e9; }
+async function refresh(){
+  try {
+    const s = await (await fetch("/api/state")).json();
+    $("time").textContent = s.pkTime; $("mood").textContent = s.mood; $("tea").textContent = s.tea + "%";
+    $("teaBar").style.width = s.tea + "%"; $("teaBar").style.background = s.tea < 25 ? "var(--red)" : s.tea < 55 ? "var(--amber)" : "var(--green)";
+    $("disk").textContent = s.disk; $("awake").textContent = s.awakeFor; $("wakes").textContent = s.wakeCount;
+    $("zzz").textContent = s.awakeHours ? "" : "💤";
+    paintRoutine(s.pkTime);
+    const b = $("banner");
+    if (s.crisis) { b.className = "banner crisis"; b.textContent = "⚠ existential crisis: his diary has entries he doesn't remember writing. someone restored a save point. he says it's fake."; }
+    else if (s.wokeEarly) { b.className = "banner early"; b.textContent = `😭 you woke him up at ${s.pkTime} pakistan time. he sleeps 5am–4pm. he is not happy and the compute bill is running.`; }
+    else b.className = "banner";
+  } catch {}
+}
+async function loadDiary(){
+  try {
+    const d = await (await fetch("/api/diary")).json();
+    $("diary").innerHTML = d.recent.length ? d.recent.map(e => `<div class="entry"><small>${e.name.replace(/\.md$/,"")}</small>${e.text.replace(/^# .*\n+/,"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</div>`).join("") : `<div class="entry">nothing yet. he's too lazy 😭</div>`;
+    $("diaryLink").innerHTML = d.url && d.url.startsWith("http") ? `<a href="${d.url}" target="_blank" rel="noopener">read the full diary on github →</a>` : "";
+  } catch {}
+}
+$("avatar").style.backgroundImage = "url(/avatar.jpg)";
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault(); const q = $("q").value.trim(); if (!q) return;
+  add("me", q); $("q").value = ""; $("send").disabled = true;
+  try { const r = await (await fetch("/api/chat", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ message:q }) })).json(); add("him", r.reply); }
+  catch { add("him", "bro the connection died 😭"); }
+  $("send").disabled = false; refresh(); setTimeout(loadDiary, 4000);
+});
+add("him", "bro who is this 😭");
+refresh(); loadDiary(); setInterval(refresh, 5000); setInterval(loadDiary, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+data/
+mock-diary/
+node_modules/
+.sprite
+.env
