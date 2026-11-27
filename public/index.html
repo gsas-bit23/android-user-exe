@@ -2,127 +2,278 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>android_user.exe</title>
-<meta name="description" content="a copy of a real guy, living inside a fly.io sprite. he's awake 4pm–5am pakistan time. don't wake him up early." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>android_user.exe 😭</title>
+<meta name="description" content="a copy of a real guy, living inside a fly.io sprite. he doesn't think he's a copy. awake 4pm–5am pakistan time. don't wake him up early." />
+<meta property="og:title" content="android_user.exe 😭" />
+<meta property="og:description" content="a copy of a real guy, living inside a fly.io sprite. he doesn't think he's a copy." />
+<meta property="og:image" content="/avatar.jpg" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/avatar.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 <style>
-  :root { --bg:#07090d; --panel:#0e131b; --line:#1f2a38; --text:#e6edf5; --sub:#8fa1b6; --green:#3ef08b; --red:#ff5c7a; --amber:#ffc04d; --blue:#6cb6ff; }
+  :root {
+    --bg: #050806; --bg2: #0a100c; --panel: rgba(14, 22, 16, .72); --line: rgba(124, 255, 79, .16); --line2: rgba(124, 255, 79, .32);
+    --neon: #7cff4f; --neon2: #b6ff8f; --text: #e9f5e6; --sub: #93a893; --dim: #5d6f5d; --red: #ff4d6d; --amber: #ffc24d; --violet: #b18cff;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; --display: "Space Grotesk", system-ui, sans-serif;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; min-height:100vh;
-    background-image: radial-gradient(800px 400px at 80% -10%, rgba(108,182,255,.10), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(62,240,139,.08), transparent 60%); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 60px; }
-  header { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
-  .avatar { width:96px; height:96px; border-radius:22px; border:2px solid var(--line); background:#111 center/cover; position:relative; flex:none; }
-  .avatar.asleep { filter: grayscale(.7) brightness(.6); }
-  .zzz { position:absolute; right:-10px; top:-12px; font-size:22px; }
-  h1 { margin:0; font-size:26px; letter-spacing:.5px; }
-  .tag { color:var(--sub); font-size:13px; }
-  .grid { display:grid; grid-template-columns: 1.1fr 1fr; gap:16px; margin-top:22px; }
-  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
-  .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; }
-  .panel h2 { margin:0 0 10px; font-size:13px; color:var(--sub); letter-spacing:2px; text-transform:uppercase; }
-  .vitals { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
-  .v { background:#0a0f16; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
-  .v b { display:block; font-size:18px; }
-  .v span { color:var(--sub); font-size:12px; }
-  .bar { height:6px; border-radius:6px; background:#18212d; margin-top:6px; overflow:hidden; }
-  .bar i { display:block; height:100%; background:var(--green); }
-  .banner { margin-top:14px; padding:12px 14px; border-radius:12px; font-size:14px; display:none; }
-  .banner.early { display:block; background:rgba(255,92,122,.10); border:1px solid rgba(255,92,122,.4); color:#ffc2ce; }
-  .banner.crisis { display:block; background:rgba(255,192,77,.10); border:1px solid rgba(255,192,77,.45); color:#ffe2a8; }
-  #log { height: 340px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-right:4px; }
-  .msg { max-width: 85%; padding:8px 12px; border-radius:12px; white-space:pre-wrap; word-break:break-word; }
-  .me { align-self:flex-end; background:#16324f; }
-  .him { align-self:flex-start; background:#13201a; border:1px solid #1f3a2b; }
-  form { display:flex; gap:8px; margin-top:10px; }
-  input { flex:1; background:#0a0f16; border:1px solid var(--line); color:var(--text); border-radius:10px; padding:10px 12px; font:inherit; }
-  button { background:var(--green); color:#04130a; border:0; border-radius:10px; padding:10px 16px; font:inherit; font-weight:700; cursor:pointer; }
-  button:disabled { opacity:.5; cursor:wait; }
-  .entry { border-left:2px solid var(--line); padding:4px 0 4px 12px; margin:10px 0; white-space:pre-wrap; color:#cfd9e4; font-size:13.5px; }
-  .entry small { color:var(--sub); display:block; }
-  a { color: var(--blue); }
-  footer { margin-top:22px; color:var(--sub); font-size:12px; }
-  .routine { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
-  .routine span { font-size:12px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--sub); }
-  .routine span.now { color:var(--bg); background:var(--amber); border-color:var(--amber); }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; color: var(--text); font: 14.5px/1.55 var(--mono); background: var(--bg); overflow-x: hidden;
+    background-image:
+      radial-gradient(900px 500px at 15% -10%, rgba(124,255,79,.12), transparent 60%),
+      radial-gradient(800px 600px at 110% 110%, rgba(177,140,255,.10), transparent 60%),
+      linear-gradient(rgba(124,255,79,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(124,255,79,.035) 1px, transparent 1px);
+    background-size: auto, auto, 36px 36px, 36px 36px;
+  }
+  body::after { /* scanlines */
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; opacity: .5;
+  }
+  a { color: var(--neon); text-decoration: none; border-bottom: 1px dashed var(--line2); }
+  a:hover { color: var(--neon2); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 18px 50px; }
+
+  /* top bar */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--sub); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .lamp { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line2); border-radius: 999px; background: var(--panel); }
+  .lamp i { width: 9px; height: 9px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 12px var(--neon); animation: pulse 1.6s infinite; }
+  .lamp.asleep i { background: var(--violet); box-shadow: 0 0 12px var(--violet); }
+  .lamp.angry i { background: var(--red); box-shadow: 0 0 14px var(--red); animation-duration: .5s; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 270px 1fr; gap: 30px; align-items: center; margin: 26px 0 18px; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; } }
+  .monitor { position: relative; width: 250px; aspect-ratio: 1; border-radius: 28px; padding: 12px; background: linear-gradient(160deg, #162117, #070b08);
+    border: 1px solid var(--line2); box-shadow: 0 0 0 6px rgba(124,255,79,.05), 0 0 60px rgba(124,255,79,.18), inset 0 0 30px rgba(0,0,0,.6); }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 18px; overflow: hidden; background: #000 url(/avatar.jpg) center/cover; animation: breathe 4.5s ease-in-out infinite; }
+  .screen::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, transparent 55%, rgba(0,0,0,.55)); }
+  .screen::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0); animation: blink 6s infinite; }
+  @keyframes breathe { 50% { transform: scale(1.025); filter: brightness(1.08) saturate(1.1); } }
+  @keyframes blink { 0%, 96%, 100% { background: rgba(0,0,0,0); } 97.5% { background: rgba(0,0,0,.85); } }
+  .monitor.asleep .screen { animation: none; filter: grayscale(.85) brightness(.45); }
+  .monitor.asleep .screen::after { animation: none; }
+  .monitor.angry { box-shadow: 0 0 0 6px rgba(255,77,109,.08), 0 0 70px rgba(255,77,109,.35); border-color: rgba(255,77,109,.5); animation: shake .35s 3; }
+  @keyframes shake { 25% { transform: translateX(-4px) rotate(-1deg); } 75% { transform: translateX(4px) rotate(1deg); } }
+  .zz { position: absolute; right: 8px; top: -6px; font-size: 26px; opacity: 0; }
+  .monitor.asleep .zz { animation: float 3s infinite; }
+  @keyframes float { 0% { opacity: 0; transform: translate(0,0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(18px,-36px); } }
+  .mood-chip { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 800; letter-spacing: .08em;
+    padding: 6px 14px; border-radius: 999px; background: #0b130c; border: 1px solid var(--line2); color: var(--neon); box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+
+  h1 { font-family: var(--display); font-size: clamp(34px, 5.4vw, 58px); line-height: 1; margin: 0; letter-spacing: -.02em;
+    background: linear-gradient(90deg, #fff 0%, var(--neon2) 45%, var(--neon) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 .exe { color: var(--neon); -webkit-text-fill-color: var(--neon); text-shadow: 0 0 22px rgba(124,255,79,.5); }
+  h1.glitch { animation: glitch 1.2s infinite steps(2); }
+  @keyframes glitch { 0% { text-shadow: 2px 0 var(--red), -2px 0 var(--violet); transform: translate(0); } 50% { text-shadow: -3px 0 var(--red), 3px 0 var(--violet); transform: translate(1px,-1px) skewX(-4deg); } }
+  .tagline { margin: 12px 0 0; color: var(--sub); font-size: 15px; max-width: 640px; }
+  .tagline b { color: var(--text); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  @media (max-width: 760px) { .pills { justify-content: center; } }
+  .pill { font-size: 12px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(124,255,79,.05); color: var(--sub); }
+
+  /* alert */
+  .alert { display: none; margin: 18px 0 4px; padding: 14px 16px; border-radius: 16px; font-size: 14px; align-items: center; gap: 12px; }
+  .alert b { font-size: 22px; }
+  .alert.early { display: flex; background: linear-gradient(90deg, rgba(255,77,109,.16), rgba(255,77,109,.04)); border: 1px solid rgba(255,77,109,.45); color: #ffd0d8; }
+  .alert.crisis { display: flex; background: linear-gradient(90deg, rgba(255,194,77,.16), rgba(177,140,255,.08)); border: 1px solid rgba(255,194,77,.5); color: #ffe6b3; }
+
+  /* timeline */
+  .timeline { position: relative; margin: 26px 0 8px; padding: 18px 16px 14px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(6px); }
+  .tl-title { font-size: 11px; letter-spacing: .2em; color: var(--sub); text-transform: uppercase; margin-bottom: 26px; }
+  .track { position: relative; height: 8px; border-radius: 8px; background: linear-gradient(90deg, rgba(177,140,255,.35) 0 45.8%, rgba(124,255,79,.35) 45.8% 100%); }
+  .track .now { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 18px var(--amber); transition: left 1s; }
+  .track .now::after { content: "now"; position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--amber); letter-spacing: .1em; }
+  .marks { position: relative; height: 40px; margin-top: 10px; font-size: 11px; color: var(--sub); }
+  .marks span { position: absolute; transform: translateX(-50%); text-align: center; white-space: nowrap; line-height: 1.3; }
+  .marks span em { display: block; font-style: normal; color: var(--dim); }
+  @media (max-width: 760px) { .marks span:nth-child(even) { top: 20px; } .marks { height: 56px; } }
+
+  /* grid */
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; margin-top: 18px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { border-radius: 20px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(6px); padding: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .card h2 { margin: 0 0 12px; font-size: 11px; letter-spacing: .2em; color: var(--sub); text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+  .card h2 small { letter-spacing: 0; text-transform: none; color: var(--dim); font-size: 11px; }
+
+  /* chat */
+  .chat { display: flex; flex-direction: column; height: 520px; }
+  #log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 4px 10px; scroll-behavior: smooth; }
+  #log::-webkit-scrollbar { width: 6px; } #log::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 6px; }
+  .row { display: flex; gap: 8px; align-items: flex-end; animation: pop .25s ease-out; }
+  .row.me { justify-content: flex-end; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+  .pfp { width: 28px; height: 28px; border-radius: 9px; background: url(/avatar.jpg) center/cover; flex: none; border: 1px solid var(--line2); }
+  .bubble { max-width: 78%; padding: 10px 13px; border-radius: 16px; white-space: pre-wrap; word-break: break-word; font-size: 14px; }
+  .him .bubble { background: #0f1c11; border: 1px solid var(--line2); border-bottom-left-radius: 5px; }
+  .me .bubble { background: linear-gradient(135deg, #2c5a20, #1f4517); border: 1px solid rgba(124,255,79,.35); border-bottom-right-radius: 5px; }
+  .typing .bubble { color: var(--sub); }
+  .dots i { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: var(--neon); animation: dot 1.2s infinite; }
+  .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 30% { transform: translateY(-4px); opacity: 1; } 0%, 60%, 100% { opacity: .35; } }
+  .composer { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .composer input { flex: 1; min-width: 0; background: #070c08; border: 1px solid var(--line2); color: var(--text); border-radius: 12px; padding: 12px 14px; font: inherit; outline: none; }
+  .composer input:focus { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(124,255,79,.15); }
+  .composer button { border: 0; border-radius: 12px; padding: 0 18px; font: 800 14px var(--mono); color: #061006; background: var(--neon); cursor: pointer; box-shadow: 0 0 22px rgba(124,255,79,.35); }
+  .composer button:disabled { opacity: .45; cursor: wait; box-shadow: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .chips button { font: 12px var(--mono); color: var(--sub); background: transparent; border: 1px dashed var(--line2); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+  .chips button:hover { color: var(--neon); border-color: var(--neon); }
+
+  /* HUD */
+  .hud { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { padding: 12px; border-radius: 14px; background: rgba(5,10,6,.6); border: 1px solid var(--line); }
+  .stat label { display: block; font-size: 10.5px; letter-spacing: .16em; color: var(--sub); text-transform: uppercase; }
+  .stat b { display: block; font-size: 20px; margin-top: 4px; font-weight: 800; }
+  .stat.wide { grid-column: span 2; }
+  .meter { height: 8px; margin-top: 8px; border-radius: 8px; background: rgba(255,255,255,.06); overflow: hidden; }
+  .meter i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--neon), var(--neon2)); box-shadow: 0 0 12px rgba(124,255,79,.6); transition: width .8s; }
+  .burn { font-variant-numeric: tabular-nums; color: var(--amber); }
+  .burn small { color: var(--sub); font-size: 11px; font-weight: 400; }
+
+  /* diary */
+  .diary { margin-top: 18px; }
+  .entry { position: relative; margin: 10px 0; padding: 12px 14px 12px 18px; border-radius: 12px; background: rgba(5,10,6,.55); border: 1px solid var(--line); white-space: pre-wrap; font-size: 13.5px; color: #d6e6d3; }
+  .entry::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--neon); }
+  .entry.crisis::before { background: var(--amber); } .entry.woken-early::before { background: var(--red); }
+  .entry small { display: block; margin-bottom: 4px; color: var(--dim); font-size: 11px; letter-spacing: .06em; }
+
+  footer { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: center; color: var(--dim); font-size: 12px; }
+  footer span { display: inline-flex; gap: 6px; align-items: center; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="avatar" id="avatar"><span class="zzz" id="zzz"></span></div>
-    <div>
-      <h1>android_user.exe</h1>
-      <div class="tag">a copy of a real guy, living inside a <a href="https://fly.io/sprites/" target="_blank" rel="noopener">fly.io sprite</a>. awake 4pm–5am pakistan time. every second he's awake costs money. he knows.</div>
-      <div class="routine" id="routine"></div>
+  <div class="top">
+    <span>fly.io hacksgiving · personal agent</span>
+    <span class="lamp" id="lamp"><i></i><span id="lampText">waking up…</span></span>
+  </div>
+
+  <section class="hero">
+    <div class="monitor" id="monitor">
+      <div class="screen"></div>
+      <span class="zz">💤</span>
+      <span class="mood-chip" id="moodChip">…</span>
     </div>
-  </header>
+    <div>
+      <h1 id="title">android_user<span class="exe">.exe</span></h1>
+      <p class="tagline">a copy of a real guy from mirpur, living inside a <a href="https://fly.io/sprites/" target="_blank" rel="noopener">fly.io sprite</a>. <b>he doesn't think he's a copy.</b> awake 4pm → 5am pakistan time. every second he's awake costs compute, and he hates spending money 😭</p>
+      <div class="pills">
+        <span class="pill">🧠 brain: openrouter connector</span>
+        <span class="pill">📓 diary: github connector</span>
+        <span class="pill">💾 memory: sprite disk</span>
+        <span class="pill">⏪ save points = memory loss</span>
+      </div>
+    </div>
+  </section>
 
-  <div class="banner" id="banner"></div>
+  <div class="alert" id="alert"></div>
 
-  <div class="grid">
-    <div class="panel">
-      <h2>talk to him (if u dare)</h2>
+  <section class="timeline">
+    <div class="tl-title">his day (pakistan time) · same every day, no weekends</div>
+    <div class="track"><span class="now" id="now"></span></div>
+    <div class="marks" id="marks"></div>
+  </section>
+
+  <section class="grid">
+    <div class="card chat">
+      <h2>talk to him <small>if u dare. he never says sorry.</small></h2>
+      <div class="chips" id="chips"></div>
       <div id="log"></div>
-      <form id="f"><input id="q" maxlength="400" autocomplete="off" placeholder="bro say something…" /><button id="send">send</button></form>
+      <form class="composer" id="f"><input id="q" maxlength="400" autocomplete="off" placeholder="bro say something…" /><button id="send">send</button></form>
     </div>
     <div>
-      <div class="panel">
-        <h2>vitals (the sprite is his body)</h2>
-        <div class="vitals">
-          <div class="v"><span>pakistan time</span><b id="time">--:--</b></div>
-          <div class="v"><span>mood</span><b id="mood">…</b></div>
-          <div class="v"><span>tea level</span><b id="tea">--%</b><div class="bar"><i id="teaBar" style="width:0%"></i></div></div>
-          <div class="v"><span>stomach (free disk)</span><b id="disk">…</b></div>
-          <div class="v"><span>awake this session 💸</span><b id="awake">…</b></div>
-          <div class="v"><span>times woken up</span><b id="wakes">…</b></div>
+      <div class="card">
+        <h2>vitals <small>the sprite is his body</small></h2>
+        <div class="hud">
+          <div class="stat"><label>pakistan time</label><b id="time">--:--</b></div>
+          <div class="stat"><label>times woken up</label><b id="wakes">–</b></div>
+          <div class="stat"><label>☕ tea level</label><b id="tea">–</b><div class="meter"><i id="teaBar" style="width:0"></i></div></div>
+          <div class="stat"><label>🍛 stomach (free disk)</label><b id="disk">–</b></div>
+          <div class="stat wide"><label>💸 compute burned this session</label><b class="burn" id="burn">0s <small>(fly.io is billing this)</small></b></div>
         </div>
       </div>
-      <div class="panel" style="margin-top:16px">
-        <h2>his public diary</h2>
+      <div class="card diary">
+        <h2>his public diary <small><a id="diaryLink" href="https://github.com/gsas-bit23/android-user-exe-diary" target="_blank" rel="noopener">github →</a></small></h2>
         <div id="diary"><div class="entry">loading his thoughts…</div></div>
-        <div id="diaryLink"></div>
       </div>
     </div>
-  </div>
-  <footer>built for fly.io hacksgiving · runs on one sprite · brain via the openrouter connector · diary via the github connector · he never says sorry</footer>
+  </section>
+
+  <footer>
+    <span>⚡ runs on one fly.io sprite</span><span>🔐 connectors: no keys inside the sprite</span><span>📦 <a href="https://github.com/gsas-bit23/android-user-exe" target="_blank" rel="noopener">source</a></span><span>😭 he never says sorry</span>
+  </footer>
 </div>
 <script>
 const $ = (id) => document.getElementById(id);
-const ROUTINE = [["16:00","wakes up 😭"],["16:15","toilet, brush, face"],["16:40","breakfast + chai"],["17:00","pc"],["21:30","dinner (biryani pls)"],["22:00","pc, vibecoding"],["05:00","sleep"]];
-function nowIdx(t){ const m = (+t.slice(0,2))*60 + (+t.slice(3,5)); let best = ROUTINE.length-1; ROUTINE.forEach(([h],i)=>{ const hm=(+h.slice(0,2))*60+(+h.slice(3,5)); if (m>=hm && hm>=960) best=i; }); if (m<300) best=5; if (m>=300 && m<960) best=6; return best; }
-function paintRoutine(t){ const i = nowIdx(t); $("routine").innerHTML = ROUTINE.map(([h,w],k)=>`<span class="${k===i?"now":""}">${h} ${w}</span>`).join(""); }
-function add(cls, text){ const d=document.createElement("div"); d.className="msg "+cls; d.textContent=text; $("log").appendChild(d); $("log").scrollTop=1e9; }
-async function refresh(){
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+// his day, as minutes from 05:00 (start of the 24h track) so sleep (05:00–16:00) sits on the left
+const DAY = [["05:00", "sleep 💤", 3], ["16:00", "wake up 😭 · chai · pc", 0], ["21:30", "biryani 🍛", 0], ["00:00", "vibecoding", 0], ["04:30", "still coding 😭", -4]];
+const pos = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return (((h * 60 + m) - 300 + 1440) % 1440) / 1440 * 100; };
+$("marks").innerHTML = DAY.map(([t, w, nudge]) => `<span style="left:${pos(t) + nudge}%">${t}<em>${w}</em></span>`).join("");
+const QUICK = ["bro who are you", "be honest, you're a copy", "want some chai?", "say sorry", "what did you do today?", "biryani or pizza?"];
+$("chips").innerHTML = QUICK.map((q) => `<button type="button">${q}</button>`).join("");
+$("chips").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") { $("q").value = e.target.textContent; $("f").requestSubmit(); } });
+
+function row(who, html) {
+  const d = document.createElement("div");
+  d.className = "row " + who;
+  d.innerHTML = (who === "me" ? "" : `<span class="pfp"></span>`) + `<div class="bubble">${html}</div>`;
+  $("log").appendChild(d); $("log").scrollTop = 1e9; return d;
+}
+let base = null, baseAt = 0;
+function tick() {
+  if (!base) return;
+  const s = Math.round((base.awakeMs + (Date.now() - baseAt)) / 1000);
+  $("burn").innerHTML = `${s >= 3600 ? Math.floor(s / 3600) + "h " : ""}${s >= 60 ? Math.floor((s % 3600) / 60) + "m " : ""}${s % 60}s <small>(fly.io is billing this 😭)</small>`;
+}
+setInterval(tick, 1000);
+async function refresh() {
   try {
     const s = await (await fetch("/api/state")).json();
-    $("time").textContent = s.pkTime; $("mood").textContent = s.mood; $("tea").textContent = s.tea + "%";
-    $("teaBar").style.width = s.tea + "%"; $("teaBar").style.background = s.tea < 25 ? "var(--red)" : s.tea < 55 ? "var(--amber)" : "var(--green)";
-    $("disk").textContent = s.disk; $("awake").textContent = s.awakeFor; $("wakes").textContent = s.wakeCount;
-    $("zzz").textContent = s.awakeHours ? "" : "💤";
-    paintRoutine(s.pkTime);
-    const b = $("banner");
-    if (s.crisis) { b.className = "banner crisis"; b.textContent = "⚠ existential crisis: his diary has entries he doesn't remember writing. someone restored a save point. he says it's fake."; }
-    else if (s.wokeEarly) { b.className = "banner early"; b.textContent = `😭 you woke him up at ${s.pkTime} pakistan time. he sleeps 5am–4pm. he is not happy and the compute bill is running.`; }
-    else b.className = "banner";
+    base = s; baseAt = Date.now(); tick();
+    $("time").textContent = s.pkTime; $("wakes").textContent = s.wakeCount; $("tea").textContent = s.tea + "%"; $("disk").textContent = s.disk;
+    $("teaBar").style.width = s.tea + "%";
+    $("teaBar").style.background = s.tea < 25 ? "linear-gradient(90deg,#ff4d6d,#ff8aa0)" : s.tea < 55 ? "linear-gradient(90deg,#ffc24d,#ffe08a)" : "";
+    $("now").style.left = pos(s.pkTime) + "%";
+    $("moodChip").textContent = s.mood;
+    const m = $("monitor"), lamp = $("lamp");
+    m.classList.toggle("asleep", !s.awakeHours && !s.wokeEarly);
+    m.classList.toggle("angry", !!s.wokeEarly && !s.crisis);
+    lamp.className = "lamp " + (s.crisis ? "angry" : s.wokeEarly ? "angry" : "");
+    $("lampText").textContent = s.crisis ? "existential crisis" : s.wokeEarly ? "woken up early 😡" : "awake · vibecoding";
+    $("title").classList.toggle("glitch", !!s.crisis);
+    const a = $("alert");
+    if (s.crisis) { a.className = "alert crisis"; a.innerHTML = `<b>⚠</b><span><strong>existential crisis.</strong> his public diary has entries he doesn't remember writing. someone restored a save point and his memory rolled back. he says the diary is fake.</span>`; }
+    else if (s.wokeEarly) { a.className = "alert early"; a.innerHTML = `<b>😡</b><span><strong>you woke him up at ${esc(s.pkTime)}.</strong> he sleeps 5am–4pm pakistan time. the sprite woke up because you opened this page, and the compute bill is running.</span>`; }
+    else a.className = "alert";
   } catch {}
 }
-async function loadDiary(){
+async function loadDiary() {
   try {
     const d = await (await fetch("/api/diary")).json();
-    $("diary").innerHTML = d.recent.length ? d.recent.map(e => `<div class="entry"><small>${e.name.replace(/\.md$/,"")}</small>${e.text.replace(/^# .*\n+/,"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</div>`).join("") : `<div class="entry">nothing yet. he's too lazy 😭</div>`;
-    $("diaryLink").innerHTML = d.url && d.url.startsWith("http") ? `<a href="${d.url}" target="_blank" rel="noopener">read the full diary on github →</a>` : "";
+    if (d.url && d.url.startsWith("http")) $("diaryLink").href = d.url;
+    $("diary").innerHTML = d.recent.length
+      ? d.recent.map((e) => { const tag = (e.name.match(/-([a-z-]+)\.md$/) || [])[1] || ""; const when = e.name.slice(5, 21).replace(/-(\d\d)-(\d\d)$/, " $1:$2"); return `<div class="entry ${tag}"><small>#${+e.name.slice(0, 4)} · ${esc(when)} · ${esc(tag.replace(/-/g, " "))}</small>${esc(e.text.replace(/^# .*\n+/, ""))}</div>`; }).join("")
+      : `<div class="entry">nothing yet. he's too lazy 😭</div>`;
   } catch {}
 }
-$("avatar").style.backgroundImage = "url(/avatar.jpg)";
 $("f").addEventListener("submit", async (e) => {
-  e.preventDefault(); const q = $("q").value.trim(); if (!q) return;
-  add("me", q); $("q").value = ""; $("send").disabled = true;
-  try { const r = await (await fetch("/api/chat", { method:"POST", headers:{ "content-type":"application/json" }, body: JSON.stringify({ message:q }) })).json(); add("him", r.reply); }
-  catch { add("him", "bro the connection died 😭"); }
-  $("send").disabled = false; refresh(); setTimeout(loadDiary, 4000);
+  e.preventDefault();
+  const q = $("q").value.trim(); if (!q) return;
+  row("me", esc(q)); $("q").value = ""; $("send").disabled = true;
+  const t = row("him typing", `<span class="dots"><i></i><i></i><i></i></span> android_user is typing… 😭`);
+  try {
+    const r = await (await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: q }) })).json();
+    t.remove(); row("him", esc(r.reply || "bro idk 😭"));
+  } catch { t.remove(); row("him", "bro the connection died 😭"); }
+  $("send").disabled = false; $("q").focus(); refresh(); setTimeout(loadDiary, 5000);
 });
-add("him", "bro who is this 😭");
+row("him", "bro who is this 😭");
 refresh(); loadDiary(); setInterval(refresh, 5000); setInterval(loadDiary, 30000);
 </script>
 </body>
